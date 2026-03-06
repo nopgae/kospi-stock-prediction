@@ -50,8 +50,13 @@ TICKER = '^KS11'       # KOSPI Index
 
 ## Visualizations
 
-1. **Technical Analysis Dashboard** — Interactive candlestick chart with Bollinger Bands, SMA 20/60 overlay, MACD histogram, and RSI with overbought/oversold levels
-2. **Feature Importance** — XGBoost feature importances ranked by contribution
+### Technical Analysis Dashboard
+![Technical Analysis](images/technical_analysis.png)
+*Samsung Electronics (005930.KS) — candlestick + Bollinger Bands + SMA 20/60 (top), MACD histogram (middle), RSI with overbought/oversold zones (bottom)*
+
+### XGBoost Feature Importance
+![Feature Importance](images/feature_importance.png)
+*Return-based features (1d, 5d, 20d) dominate — short-term momentum carries more signal than smoothed trend indicators for next-day direction prediction*
 
 ## Relevance to Data Science / SCM Roles
 
