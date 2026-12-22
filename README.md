@@ -64,11 +64,11 @@ Samsung Electronics (005930.KS), 2024-03-06 to 2026-03-06, last 20% (85 trading 
 
 | | Accuracy |
 |---|---|
-| XGBoost | 50.6% or 51.8%, depending on the run |
+| XGBoost | 49.4% to 51.8%, depending on the run |
 | Always predict "Up" | **58.8%** |
 
 - **The model does not beat the simplest baseline.** These 12 indicators gave no usable next-day signal here.
-- The score is not stable. Prices from Yahoo Finance differ by tiny rounding amounts between downloads, and that alone flips one of the 85 predictions.
+- The score is not stable. Prices from Yahoo Finance differ by tiny rounding amounts between downloads, and that alone flips one or two of the 85 predictions (seen so far: 49.4%, 50.6%, 51.8%).
 - An earlier version counted the final day as "Down" although its next day was unknown (49.4% vs 57.6%). That row is now dropped.
 - One stock and one 85-day test window is too little to say anything about markets in general.
 
