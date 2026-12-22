@@ -18,9 +18,10 @@ os.makedirs('images', exist_ok=True)
 
 # ── Fetch data ──────────────────────────────────────────────────────────────
 TICKER = '005930.KS'  # Samsung Electronics
-print(f'Downloading {TICKER} (2y)...')
+START, END = '2024-03-06', '2026-03-07'  # fixed so the README numbers can be re-run (END is exclusive)
+print(f'Downloading {TICKER} ({START} to {END})...')
 stock = yf.Ticker(TICKER)
-df = stock.history(period='2y')
+df = stock.history(start=START, end=END)
 df.index = pd.to_datetime(df.index).tz_localize(None)
 df = df[['Open', 'High', 'Low', 'Close', 'Volume']].copy()
 print(f'Rows: {len(df)}')
@@ -141,7 +142,7 @@ FEATURES = ['SMA_20', 'SMA_60', 'MACD', 'MACD_signal', 'MACD_hist',
             'Return_1d', 'Return_5d', 'Return_20d']
 
 df['Target'] = (df['Close'].shift(-1) > df['Close']).astype(int)
-model_df = df[FEATURES + ['Target']].dropna()
+model_df = df[FEATURES + ['Target']].iloc[:-1]  # the last day has no next day yet
 X = model_df[FEATURES]
 y = model_df['Target']
 
@@ -157,7 +158,7 @@ model = XGBClassifier(n_estimators=200, max_depth=4, learning_rate=0.05,
 model.fit(X_train_s, y_train)
 y_pred = model.predict(X_test_s)
 acc = accuracy_score(y_test, y_pred)
-print(f'Test Accuracy: {acc:.4f}')
+print(f'Test Accuracy: {acc:.4f} on {len(y_test)} days | always Up: {y_test.mean():.4f}')
 
 importance = pd.Series(model.feature_importances_, index=FEATURES).sort_values()
 
